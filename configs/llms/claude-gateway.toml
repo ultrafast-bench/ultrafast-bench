@@ -1,0 +1,9 @@
+# Any Claude model behind an Anthropic-compatible gateway.  A private env file outside the repo exports
+# ANTHROPIC_BASE_URL and ANTHROPIC_AUTH_TOKEN (and optionally ANTHROPIC_MODEL); point USB_CLAUDE_ENV_FILE at it.
+# Model: ANTHROPIC_MODEL from the file, else USB_CLAUDE_MODEL, else Opus 5.5.  The gateway's host is allowed
+# automatically; the run record keeps only its scheme and host.
+model = "anthropic/${ANTHROPIC_MODEL:-${USB_CLAUDE_MODEL:-claude-opus-5-5}}"
+api = "anthropic_messages"
+env_file = "${USB_CLAUDE_ENV_FILE}"
+base_url = "${ANTHROPIC_BASE_URL}"
+api_key_env = "ANTHROPIC_AUTH_TOKEN"

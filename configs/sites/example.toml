@@ -1,0 +1,19 @@
+# Example site profile for a Docker + NVIDIA GPU host.
+# Copy to configs/sites/<your-host>.toml and pass `--site <your-host>` (or match `hostnames`).
+hostnames = ["your-gpu-host"]
+harbor = "harbor"
+
+# Every agent reaches its model API through the host network policy proxy inside the container.
+[agent_env]
+HTTPS_PROXY = "http://127.0.0.1:3128"
+HTTP_PROXY = "http://127.0.0.1:3128"
+NO_PROXY = "localhost,127.0.0.1,::1"
+
+# Override host data paths per target ([mounts.<target>] ENV = "/path/on/host").
+[mounts.dsv41f]
+# USB_HOST_CKPT = "/data/ufb/ckpt"
+# USB_HOST_REF = "/data/ufb/reference_data"
+# USB_HOST_WCACHE = "/data/ufb/weights_cache"
+# USB_HOST_CUBINS = "/data/ufb/flashinfer_cubins"
+# USB_HOST_NSYS = "/opt/nvidia/nsight-systems"          # Host Nsight Systems install dir (for graph_profile.py)
+# USB_HOST_WCACHE_TARGETS = "/data/ufb/source-weights"  # Only needed if weights_cache contains absolute symlinks

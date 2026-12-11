@@ -1,0 +1,6 @@
+# Direct Anthropic API for Claude Code.
+# Set ANTHROPIC_API_KEY and USB_ANTHROPIC_MODEL (e.g. claude-opus-5-5 or claude-fable-5-2).
+model = "anthropic/${USB_ANTHROPIC_MODEL}"
+api = "anthropic_messages"
+base_url = "${USB_ANTHROPIC_BASE_URL:-https://api.anthropic.com}"
+api_key_env = "ANTHROPIC_API_KEY"

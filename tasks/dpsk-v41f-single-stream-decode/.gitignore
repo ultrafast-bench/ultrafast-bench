@@ -1,0 +1,3 @@
+environment/payload/
+tests/trusted/
+tests/trusted_manifest.json

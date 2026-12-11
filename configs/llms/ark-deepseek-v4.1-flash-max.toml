@@ -1,0 +1,9 @@
+model = "deepseek-v4.1-flash"
+api = "openai_chat_completions"
+base_url = "https://ark.cn-beijing.volces.com/api/plan/v3"
+api_key_env = "ARK_API_KEY"
+key_file = "${ARK_API_KEY_FILE:-}"
+
+[harness.dsh-max.kwargs]
+reasoning_effort = "max"
+max_tokens = 131072

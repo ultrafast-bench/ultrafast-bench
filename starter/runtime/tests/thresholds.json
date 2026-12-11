@@ -1,0 +1,83 @@
+{
+ "rules": "thresholds per job (tests/calibrate.py derive): KL mean / p99 <= 2 x max over single baseline pairs; top-1 >= mean - 3.26 sd - 0.02; top-1 at ref margin > 1 nat >= min(0.99, mean - 3.26 sd) - 0.01; TF accept >= mean - 3.26 sd; prefill-state thresholds are not here (SGLang A/B dumps). Applied per repeat, except KL p99 and TF accept at 1242 / 8192 / 32768, which are judged on the 3 repeats pooled (gate v2a, tests/checks.py pooled_distribution_check). tf_kl_p99_pooled (the pooled KL p99 gate) = 2 x the bootstrap 97.5% quantile of the p99 of all baseline-pair positions pooled (calibrate.py derive, pooled_rule_report_only); a statistic over pooled positions is judged against a threshold calibrated on pooled positions",
+ "near_tie_tol": {
+  "value": 2.375
+ },
+ "contexts": {
+  "1242": {
+   "values": {
+    "tf_kl_mean": 0.026197844996577176,
+    "tf_kl_p99": 0.5280207991600037,
+    "tf_top1_all": 0.9208099066301011,
+    "tf_top1_confident": 0.98,
+    "fr_top_n": 5,
+    "fr_near_tie_tol": 2.375,
+    "tf_accept_min": 1.7091415635913778,
+    "min_positions": 299,
+    "tf_kl_p99_pooled": 0.3811703622341156
+   },
+   "n": {
+    "pairs": 26,
+    "positions": 7774,
+    "confident_positions": 6302,
+    "accept_rounds": 1300
+   }
+  },
+  "8192": {
+   "values": {
+    "tf_kl_mean": 0.14205429229637678,
+    "tf_kl_p99": 1.8384861946105957,
+    "tf_top1_all": 0.9351466985564518,
+    "tf_top1_confident": 0.9717623055141396,
+    "fr_top_n": 5,
+    "fr_near_tie_tol": 2.375,
+    "tf_accept_min": 1.3554482091041444,
+    "min_positions": 299,
+    "tf_kl_p99_pooled": 0.853047251701355
+   },
+   "n": {
+    "pairs": 26,
+    "positions": 7774,
+    "confident_positions": 7124,
+    "accept_rounds": 1300
+   }
+  },
+  "32768": {
+   "values": {
+    "tf_kl_mean": 0.11535738106942589,
+    "tf_kl_p99": 1.7564343214035034,
+    "tf_top1_all": 0.8869849726744471,
+    "tf_top1_confident": 0.9645182553665753,
+    "fr_top_n": 5,
+    "fr_near_tie_tol": 2.375,
+    "tf_accept_min": 1.2581440296374722,
+    "min_positions": 299,
+    "tf_kl_p99_pooled": 1.4441187381744385
+   },
+   "n": {
+    "pairs": 26,
+    "positions": 7774,
+    "confident_positions": 6022,
+    "accept_rounds": 1300
+   }
+  },
+  "10": {
+   "values": {
+    "tf_kl_mean": 0.14205429229637678,
+    "tf_kl_p99": 1.8384861946105957,
+    "tf_top1_all": 0.8869849726744471,
+    "tf_top1_confident": 0.94,
+    "fr_top_n": 5,
+    "fr_near_tie_tol": 2.375,
+    "tf_accept_min": 0.5870098531382353,
+    "min_positions": 31
+   },
+   "n": {
+    "pairs": 8,
+    "positions": 248,
+    "confident_positions": 160
+   },
+   "rule": "loosest long-context KL mean / p99 and top-1 (all); accept from the long-context per-round spread"
+  }
+ }
+}

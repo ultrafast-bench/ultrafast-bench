@@ -1,0 +1,8 @@
+agent = "ultrafast_bench.agents.long_run:KimiCode"
+version = "2.7.3"
+source = "image"
+endpoint = "harbor"
+apis = ["openai_chat_completions"]
+
+[env]
+NODE_USE_ENV_PROXY = "1"

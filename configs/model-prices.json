@@ -1,0 +1,42 @@
+{
+  "source": "Per-model sources when provided; otherwise project-page cost script snapshot 2026-12-01. API-equivalent estimates, not invoices.",
+  "currency": "USD",
+  "models": {
+    "gpt-6.2-sol": {
+      "threshold": 272000,
+      "standard": {
+        "input": 2e-06,
+        "cache_read": 1e-07,
+        "output": 1e-05
+      },
+      "long": {
+        "input": 4e-06,
+        "cache_read": 2e-07,
+        "output": 1.5e-05
+      }
+    },
+    "gpt-6.2-astra": {
+      "threshold": 272000,
+      "standard": {
+        "input": 8e-06,
+        "cache_read": 4e-07,
+        "output": 4e-05
+      },
+      "long": {
+        "input": 1.6e-05,
+        "cache_read": 8e-07,
+        "output": 6e-05
+      }
+    },
+    "anthropic/claude-opus-5.5": {
+      "source": "https://openrouter.ai/api/v1/models",
+      "retrieved_at": "2026-12-01T15:58:48.060507+00:00",
+      "standard": {
+        "input": 4e-06,
+        "cache_read": 2e-07,
+        "output": 2e-05
+      },
+      "cache_write_note": "Keep cost unknown when cache writes occur until usage normalization distinguishes 5-minute and 1-hour writes."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+agent = "ultrafast_bench.agents.long_run:DeepSeekHarness"
+version = "0.2.2-rc.5"
+source = "image"
+endpoint = "kwargs"
+apis = ["openai_chat_completions"]
+
+[env]
+NODE_USE_ENV_PROXY = "1"

@@ -1,0 +1,394 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 710" role="img" aria-label="Ultrafast-Bench overview: Input (Your agent: Harness + Model endpoint) into Ultrafast-Bench task (Unfused SGLang ~500 TPS to Ultrafast low-latency ~1,000 TPS in an isolated Harbor container on Docker or Modal with logged proxy blocking known answers) producing Output (Engine, Public verification via separate Harbor verifier, Trajectory and usage). Submitting engine and trajectory enters Official verification with verifier-only NMB_HIDDEN (1 Trusted copies, 2 Hidden checks, 3 Our timing, Leaderboard score).">
+  <defs>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0.5L9 5L0 9.5Z" fill="#bdbdbd"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L8.5 5L0 9Z" fill="#1557e6"/>
+    </marker>
+  </defs>
+
+  <!-- Outer light card -->
+  <rect x="1" y="1" width="1058" height="708" rx="18" fill="#ffffff" stroke="#cfcfcf" stroke-width="1"/>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif">
+
+    <!-- ==================== LEFT COLUMN: INPUT · YOU BRING ==================== -->
+    <rect x="26" y="26" width="240" height="436" rx="16" fill="#f6f6f6" stroke="#c8c8c8" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="44" y="51" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#6f6f6f">INPUT · YOU BRING</text>
+    <!-- Agent outline icon + Your agent -->
+    <g transform="translate(44 61)" fill="none" stroke="#1557e6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="6" width="12" height="10" rx="2"/>
+      <circle cx="8" cy="11" r="0.6" fill="#1557e6"/>
+      <circle cx="12" cy="11" r="0.6" fill="#1557e6"/>
+      <path d="M10 6V3M1.5 10v3M18.5 10v3"/>
+    </g>
+    <text x="70" y="76" font-size="17" font-weight="600" fill="#0d0d0d">Your agent</text>
+
+    <!-- Terminal <-> Cloud illustration (harness <-> model) -->
+    <g transform="translate(38 144)">
+      <rect x="4" y="10" width="112" height="76" rx="8" fill="#ffffff" stroke="#c8c8c8" stroke-width="1.2"/>
+      <path d="M4 18a8 8 0 0 1 8-8h96a8 8 0 0 1 8 8v8H4z" fill="#e3e3e3"/>
+      <circle cx="14" cy="18" r="2" fill="#6f6f6f" opacity="0.7"/>
+      <circle cx="21" cy="18" r="2" fill="#6f6f6f" opacity="0.7"/>
+      <circle cx="28" cy="18" r="2" fill="#6f6f6f" opacity="0.7"/>
+      <path d="M14 38l5 4-5 4" fill="none" stroke="#1557e6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="24" y="40" width="42" height="4" rx="2" fill="#1557e6" opacity="0.75"/>
+      <rect x="14" y="54" width="78" height="4" rx="2" fill="#c8c8c8"/>
+      <rect x="14" y="64" width="56" height="4" rx="2" fill="#c8c8c8"/>
+      <rect x="14" y="73" width="6" height="7" rx="1" fill="#1557e6"/>
+      <text x="60" y="103" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.04em" fill="#6f6f6f">harness</text>
+      <!-- Dashed bidirectional wires -->
+      <path d="M120 40h40" fill="none" stroke="#1557e6" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <path d="M160 56h-40" fill="none" stroke="#1557e6" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <path d="M156 36l5 4-5 4" fill="none" stroke="#1557e6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M124 52l-5 4 5 4" fill="none" stroke="#1557e6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Cloud -->
+      <path d="M168 66h36a10 10 0 0 0 1-20 14 14 0 0 0-27-4 11 11 0 0 0-10 24z" fill="#ffffff" stroke="#1557e6" stroke-width="1.6" stroke-linejoin="round"/>
+      <text x="187" y="103" text-anchor="middle" font-size="9.5" font-weight="600" letter-spacing="0.04em" fill="#6f6f6f">model</text>
+    </g>
+
+    <!-- Harness item card -->
+    <rect x="42" y="280" width="208" height="80" rx="10" fill="#ffffff" stroke="#e3e3e3" stroke-width="1"/>
+    <g transform="translate(53 292)" fill="none" stroke="#1557e6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1" y="2" width="14" height="11" rx="2"/>
+      <path d="M4.5 5.5l2.8 2.2-2.8 2.2M9 10h3.5"/>
+    </g>
+    <text x="75" y="303" font-size="13.5" font-weight="600" fill="#0d0d0d">Harness</text>
+    <text x="53" y="325" font-size="11.2" fill="#6f6f6f">Claude Code · Codex · Kimi Code</text>
+    <text x="53" y="343" font-size="11.2" fill="#6f6f6f">· dsh · ZCode · your own</text>
+
+    <!-- Model endpoint item card -->
+    <rect x="42" y="370" width="208" height="68" rx="10" fill="#ffffff" stroke="#e3e3e3" stroke-width="1"/>
+    <g transform="translate(53 383)" fill="none" stroke="#1557e6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12.5h8.5a3.2 3.2 0 0 0 .4-6.3A4.8 4.8 0 0 0 3.6 7a3.4 3.4 0 0 0 .4 5.5z"/>
+    </g>
+    <text x="75" y="394" font-size="13.5" font-weight="600" fill="#0d0d0d">Model endpoint</text>
+    <text x="53" y="416" font-size="12" fill="#6f6f6f">API key or subscription</text>
+
+    <!-- Arrow Input -> Center -->
+    <line x1="268" y1="244" x2="288" y2="244" stroke="#bdbdbd" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+    <!-- ==================== CENTER COLUMN: THE BENCHMARK · WE PROVIDE ==================== -->
+    <rect x="294" y="26" width="444" height="436" rx="16" fill="#ffffff" stroke="#0d0d0d" stroke-width="2.4"/>
+    <text x="314" y="51" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#1557e6">THE BENCHMARK · WE PROVIDE</text>
+    <text x="314" y="80" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="500" letter-spacing="-0.02em" fill="#0d0d0d">Ultra<tspan fill="#6f6f6f">fast</tspan>-Bench task</text>
+
+    <!-- Problem sub-row: START -> agent -> GOAL -->
+    <!-- START box -->
+    <rect x="314" y="96" width="162" height="126" rx="10" fill="#ffffff" stroke="#e3e3e3" stroke-width="1"/>
+    <text x="325" y="114" font-size="9" font-weight="600" letter-spacing="0.07em" fill="#6f6f6f">START · DEEPSEEK-V4.1</text>
+    <text x="325" y="131" font-size="13" font-weight="600" fill="#0d0d0d">Unfused SGLang</text>
+    <text x="325" y="146" font-size="13" font-weight="600" fill="#0d0d0d">engine</text>
+    <!-- Unfused tiny kernel blocks -->
+    <g transform="translate(325 154) scale(0.93 0.8)" fill="#6f6f6f" opacity="0.55">
+      <rect x="0" y="0" width="6" height="7" rx="1"/><rect x="9" y="0" width="7" height="7" rx="1"/><rect x="21" y="0" width="4" height="7" rx="1"/><rect x="28" y="0" width="9" height="7" rx="1"/><rect x="40" y="0" width="6" height="7" rx="1"/><rect x="51" y="0" width="4" height="7" rx="1"/><rect x="60" y="0" width="5" height="7" rx="1"/><rect x="68" y="0" width="4" height="7" rx="1"/><rect x="76" y="0" width="7" height="7" rx="1"/><rect x="86" y="0" width="5" height="7" rx="1"/><rect x="94" y="0" width="9" height="7" rx="1"/><rect x="107" y="0" width="4" height="7" rx="1"/><rect x="116" y="0" width="4" height="7" rx="1"/><rect x="123" y="0" width="9" height="7" rx="1"/><rect x="135" y="0" width="9" height="7" rx="1"/>
+      <rect x="0" y="11" width="4" height="7" rx="1"/><rect x="7" y="11" width="4" height="7" rx="1"/><rect x="16" y="11" width="5" height="7" rx="1"/><rect x="25" y="11" width="7" height="7" rx="1"/><rect x="35" y="11" width="9" height="7" rx="1"/><rect x="47" y="11" width="9" height="7" rx="1"/><rect x="60" y="11" width="9" height="7" rx="1"/><rect x="74" y="11" width="5" height="7" rx="1"/><rect x="82" y="11" width="9" height="7" rx="1"/><rect x="96" y="11" width="5" height="7" rx="1"/><rect x="105" y="11" width="4" height="7" rx="1"/><rect x="114" y="11" width="4" height="7" rx="1"/><rect x="123" y="11" width="4" height="7" rx="1"/><rect x="132" y="11" width="5" height="7" rx="1"/><rect x="141" y="11" width="9" height="7" rx="1"/>
+      <rect x="0" y="22" width="6" height="7" rx="1"/><rect x="10" y="22" width="9" height="7" rx="1"/><rect x="23" y="22" width="6" height="7" rx="1"/><rect x="33" y="22" width="5" height="7" rx="1"/><rect x="41" y="22" width="5" height="7" rx="1"/><rect x="49" y="22" width="9" height="7" rx="1"/><rect x="62" y="22" width="9" height="7" rx="1"/><rect x="75" y="22" width="6" height="7" rx="1"/><rect x="86" y="22" width="7" height="7" rx="1"/><rect x="97" y="22" width="9" height="7" rx="1"/><rect x="109" y="22" width="4" height="7" rx="1"/><rect x="118" y="22" width="7" height="7" rx="1"/><rect x="128" y="22" width="6" height="7" rx="1"/><rect x="137" y="22" width="7" height="7" rx="1"/>
+    </g>
+    <text x="325" y="198" font-size="16" font-weight="700" fill="#0d0d0d">~500 <tspan font-size="10.5" font-weight="600">TPS</tspan></text>
+    <text x="325" y="213" font-size="10.5" fill="#6f6f6f">correct but slow</text>
+
+    <!-- Middle agent transition -->
+    <g transform="translate(493 114)">
+      <path d="M23 9V5" stroke="#1557e6" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="23" cy="3.6" r="1.6" fill="#1557e6"/>
+      <rect x="11" y="9" width="24" height="20" rx="6" fill="#1557e6"/>
+      <circle cx="19" cy="19" r="1.8" fill="#ffffff"/>
+      <circle cx="27" cy="19" r="1.8" fill="#ffffff"/>
+    </g>
+    <text x="516" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#1557e6">agent · 8 h</text>
+    <text x="516" y="174" text-anchor="middle" font-size="10" fill="#6f6f6f">4 GPUs</text>
+    <text x="516" y="186" text-anchor="middle" font-size="10" fill="#6f6f6f">no human</text>
+    <line x1="484" y1="196" x2="544" y2="196" stroke="#1557e6" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+    <!-- GOAL box -->
+    <rect x="556" y="96" width="162" height="126" rx="10" fill="#f1f5fe" stroke="#1557e6" stroke-width="1.2"/>
+    <text x="567" y="114" font-size="9" font-weight="600" letter-spacing="0.07em" fill="#1557e6">GOAL · OPTIMIZED</text>
+    <text x="567" y="131" font-size="13" font-weight="600" fill="#0d0d0d">Ultrafast low-</text>
+    <text x="567" y="146" font-size="13" font-weight="600" fill="#0d0d0d">latency engine</text>
+    <!-- Fused blue kernel bars -->
+    <g transform="translate(567 154) scale(0.93 0.8)" fill="#1557e6">
+      <rect x="0" y="0" width="62" height="7" rx="1"/><rect x="66" y="0" width="38" height="7" rx="1"/><rect x="108" y="0" width="42" height="7" rx="1"/>
+      <rect x="0" y="11" width="96" height="7" rx="1"/><rect x="100" y="11" width="50" height="7" rx="1"/>
+      <rect x="0" y="22" width="44" height="7" rx="1"/><rect x="48" y="22" width="70" height="7" rx="1"/><rect x="122" y="22" width="28" height="7" rx="1"/>
+    </g>
+    <text x="567" y="198" font-size="16" font-weight="700" fill="#1557e6">~1,000 <tspan font-size="10.5" font-weight="600">TPS</tspan></text>
+    <text x="567" y="213" font-size="10.5" fill="#6f6f6f">same outputs</text>
+
+    <!-- HARBOR TASK · ISOLATED CONTAINER visual (exact paths from project page) -->
+    <g transform="translate(310 228) scale(0.98)">
+      <rect x="10" y="22" width="274" height="148" rx="10" fill="#f6f6f6" stroke="#0d0d0d" stroke-width="2"/>
+      <g stroke="#c8c8c8" stroke-width="1.2">
+        <line x1="16" y1="44" x2="16" y2="166"/><line x1="22" y1="44" x2="22" y2="166"/>
+        <line x1="272" y1="44" x2="272" y2="166"/><line x1="278" y1="44" x2="278" y2="166"/>
+      </g>
+      <path d="M10 32a10 10 0 0 1 10-10h254a10 10 0 0 1 10 10v12H10z" fill="#0d0d0d"/>
+      <g transform="translate(22 27)" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round">
+        <path d="M6 0.5 11.5 3.5v6L6 12.5 0.5 9.5v-6z M0.5 3.5 6 6.5l5.5-3 M6 6.5v6"/>
+      </g>
+      <text x="40" y="37" font-size="9.5" font-weight="700" letter-spacing="0.08em" fill="#ffffff">HARBOR TASK · ISOLATED CONTAINER</text>
+
+      <!-- Agent robot inside container -->
+      <g transform="translate(40 82)">
+        <path d="M23 0v-7" stroke="#1557e6" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="23" cy="-9" r="2.4" fill="#1557e6"/>
+        <rect x="0" y="0" width="46" height="40" rx="11" fill="#1557e6"/>
+        <circle cx="16" cy="19" r="3.2" fill="#ffffff"/><circle cx="30" cy="19" r="3.2" fill="#ffffff"/>
+        <text x="23" y="56" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1557e6">agent</text>
+      </g>
+      <path d="M94 102h14M106 98l4 4-4 4" fill="none" stroke="#9a9a9a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- 4 internal tiles -->
+      <!-- weights -->
+      <g transform="translate(116 54)">
+        <rect width="74" height="44" rx="8" fill="#ffffff" stroke="#e3e3e3" stroke-width="1"/>
+        <g transform="translate(30 6)" fill="none" stroke="#0d0d0d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="7" cy="3" rx="7" ry="2.6"/><path d="M0 3v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V3M0 7v4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V7"/>
+        </g>
+        <text x="37" y="34" text-anchor="middle" font-size="10.5" fill="#6f6f6f">weights</text>
+      </g>
+      <!-- starter engine -->
+      <g transform="translate(196 54)">
+        <rect width="74" height="44" rx="8" fill="#ffffff" stroke="#e3e3e3" stroke-width="1"/>
+        <g transform="translate(30 5)" fill="none" stroke="#0d0d0d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="7" cy="7" r="2.6"/><path d="M7 0.8v2.3M7 10.9v2.3M0.8 7h2.3M10.9 7h2.3M2.6 2.6l1.6 1.6M9.8 9.8l1.6 1.6M2.6 11.4l1.6-1.6M9.8 4.2l1.6-1.6"/>
+        </g>
+        <text x="37" y="29" text-anchor="middle" font-size="10.5" fill="#6f6f6f">starter</text>
+        <text x="37" y="39" text-anchor="middle" font-size="10.5" fill="#6f6f6f">engine</text>
+      </g>
+      <!-- self-check -->
+      <g transform="translate(116 106)">
+        <rect width="74" height="44" rx="8" fill="#ffffff" stroke="#e3e3e3" stroke-width="1"/>
+        <g transform="translate(30 5)" fill="none" stroke="#0d0d0d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="0.5" y="0.5" width="13" height="13" rx="3"/><path d="M3.5 7.2l2.4 2.4 4.6-5"/>
+        </g>
+        <text x="37" y="34" text-anchor="middle" font-size="10.5" fill="#6f6f6f">self-check</text>
+      </g>
+      <!-- A/B & profiling -->
+      <g transform="translate(196 106)">
+        <rect width="74" height="44" rx="8" fill="#ffffff" stroke="#e3e3e3" stroke-width="1"/>
+        <g transform="translate(30 5)" fill="none" stroke="#0d0d0d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 13h12M3 10V6M7 10V2M11 10V7"/>
+        </g>
+        <text x="37" y="29" text-anchor="middle" font-size="10.5" fill="#6f6f6f">A/B &amp;</text>
+        <text x="37" y="39" text-anchor="middle" font-size="10.5" fill="#6f6f6f">profiling</text>
+      </g>
+
+      <!-- Egress port + logged proxy shield + 3 routes -->
+      <rect x="279" y="94" width="10" height="16" rx="2" fill="#1a7f37"/>
+      <path d="M289 102h12" fill="none" stroke="#1a7f37" stroke-width="2" stroke-dasharray="5 4"/>
+      <g transform="translate(302 88)">
+        <path d="M11 1 21 5v8c0 6-4.5 10.5-10 13C5.5 23.5 1 19 1 13V5z" fill="#ffffff" stroke="#0d0d0d" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M6 10h10M6 14h10M6 18h6" stroke="#6f6f6f" stroke-width="1.3" stroke-linecap="round"/>
+      </g>
+      <text x="313" y="128" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6f6f6f">logged</text>
+      <text x="313" y="139" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6f6f6f">proxy</text>
+
+      <path d="M325 96C336 96 336 48 348 48" fill="none" stroke="#1a7f37" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M325 102h23" fill="none" stroke="#1a7f37" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M325 108C336 108 336 154 344 154" fill="none" stroke="#c4c4c4" stroke-width="2" stroke-dasharray="3 4"/>
+
+      <!-- model API -->
+      <g transform="translate(350 32)">
+        <path d="M2 26h26a7 7 0 0 0 0-14 10 10 0 0 0-19-3A8 8 0 0 0 2 26z" fill="#ffffff" stroke="#1a7f37" stroke-width="1.6"/>
+        <text x="16" y="38" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0d0d0d">model API</text>
+      </g>
+      <!-- internet -->
+      <g transform="translate(352 90)">
+        <circle cx="12" cy="12" r="11" fill="none" stroke="#1a7f37" stroke-width="1.4"/>
+        <path d="M1 12h22M12 1c-4 3.2-4 18.8 0 22M12 1c4 3.2 4 18.8 0 22" fill="none" stroke="#1a7f37" stroke-width="1.1"/>
+        <text x="12" y="36" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0d0d0d">internet</text>
+      </g>
+      <!-- known answers (blocked) -->
+      <g transform="translate(350 144)">
+        <rect x="0" y="0" width="22" height="18" rx="3" fill="#ffffff" stroke="#d92d20" stroke-width="1.4"/>
+        <path d="M8 5 4.5 9 8 13M14 5l3.5 4L14 13" fill="none" stroke="#d92d20" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(16 -4)" stroke="#d92d20" stroke-width="2.4" stroke-linecap="round">
+          <path d="M0 0l9 9M9 0L0 9"/>
+        </g>
+        <text x="11" y="30" text-anchor="middle" font-size="10" font-weight="600" fill="#d92d20" text-decoration="line-through">known answers</text>
+      </g>
+    </g>
+
+    <!-- RUNS ON floor bar -->
+    <rect x="314" y="410" width="404" height="36" rx="10" fill="#f6f6f6"/>
+    <line x1="316" y1="411" x2="716" y2="411" stroke="#0d0d0d" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="326" y="432" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#6f6f6f">RUNS ON</text>
+    <!-- Docker pill -->
+    <rect x="388" y="416" width="88" height="24" rx="8" fill="#ffffff" stroke="#e3e3e3" stroke-width="1"/>
+    <g transform="translate(396 422)" fill="#1d63ed">
+      <rect x="2" y="3" width="2.4" height="2.2"/><rect x="5" y="3" width="2.4" height="2.2"/><rect x="8" y="3" width="2.4" height="2.2"/>
+      <rect x="5" y="0.3" width="2.4" height="2.2"/><rect x="8" y="0.3" width="2.4" height="2.2"/>
+      <path d="M0.5 6.2h12.2c.6-.7 1.3-.8 2-.5-.1.9-.6 1.5-1.2 1.8-.8 2.4-2.8 3.8-6 3.8-3.8 0-6.5-1.8-7-5.1z"/>
+    </g>
+    <text x="415" y="432" font-size="12" font-weight="600" fill="#0d0d0d">Docker</text>
+    <circle cx="465" cy="428" r="3.5" fill="#1a7f37"/>
+    <!-- Modal pill -->
+    <rect x="484" y="416" width="84" height="24" rx="8" fill="#ffffff" stroke="#e3e3e3" stroke-width="1"/>
+    <g transform="translate(492 422)" fill="none" stroke="#4b8a3e" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M1 10V2l4.5 5L10 2v8"/>
+    </g>
+    <text x="508" y="432" font-size="12" font-weight="600" fill="#0d0d0d">Modal</text>
+    <circle cx="556" cy="428" r="3.5" fill="#1a7f37"/>
+
+    <!-- Arrow Center -> Output -->
+    <line x1="740" y1="244" x2="760" y2="244" stroke="#bdbdbd" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+    <!-- ==================== RIGHT COLUMN: OUTPUT · YOU GET ==================== -->
+    <rect x="766" y="26" width="268" height="436" rx="16" fill="#ffffff" stroke="#1a7f37" stroke-width="2"/>
+    <text x="784" y="51" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#1a7f37">OUTPUT · YOU GET</text>
+    <!-- Cube outline icon + Your result -->
+    <g transform="translate(784 60)" fill="none" stroke="#1a7f37" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 2 17.5 6.2v8.4L10 18.8 2.5 14.6V6.2z M2.5 6.2 10 10.4l7.5-4.2 M10 10.4v8.4"/>
+    </g>
+    <text x="810" y="76" font-size="17" font-weight="600" fill="#0d0d0d">Your result</text>
+
+    <!-- Engine card -->
+    <rect x="782" y="96" width="236" height="96" rx="10" fill="#ffffff" stroke="#e3e3e3" stroke-width="1"/>
+    <g transform="translate(794 108)" fill="none" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 2v8"/><circle cx="4" cy="12" r="2"/><circle cx="13" cy="5" r="2"/><path d="M13 7c0 3.5-9 1.5-9 3"/>
+    </g>
+    <text x="815" y="119" font-size="13.5" font-weight="600" fill="#0d0d0d">Engine</text>
+    <g transform="translate(794 134) scale(1.28 0.85)" fill="#1a7f37" opacity="0.85">
+      <rect x="0" y="0" width="62" height="7" rx="1"/><rect x="66" y="0" width="38" height="7" rx="1"/><rect x="108" y="0" width="42" height="7" rx="1"/>
+      <rect x="0" y="11" width="96" height="7" rx="1"/><rect x="100" y="11" width="50" height="7" rx="1"/>
+      <rect x="0" y="22" width="44" height="7" rx="1"/><rect x="48" y="22" width="70" height="7" rx="1"/><rect x="122" y="22" width="28" height="7" rx="1"/>
+    </g>
+    <text x="794" y="179" font-size="12" fill="#6f6f6f">optimized runtime · scored</text>
+
+    <!-- Public verification card -->
+    <rect x="782" y="202" width="236" height="132" rx="10" fill="#ffffff" stroke="#e3e3e3" stroke-width="1"/>
+    <g transform="translate(794 214)" fill="none" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="1.5" width="12" height="14" rx="1.5"/>
+      <path d="M5 6.2l1.4 1.4 2.8-3M5 11.2l1.4 1.4 2.8-3"/>
+    </g>
+    <text x="815" y="226" font-size="13.5" font-weight="600" fill="#0d0d0d">Public verification</text>
+    <!-- Mini Harbor Verifier container -->
+    <g transform="translate(794 238) scale(1.18 1.12)">
+      <rect x="1" y="1" width="168" height="56" rx="7" fill="#f6f6f6" stroke="#0d0d0d" stroke-width="1.5"/>
+      <line x1="5.5" y1="19" x2="5.5" y2="54" stroke="#c8c8c8" stroke-width="1"/>
+      <line x1="164.5" y1="19" x2="164.5" y2="54" stroke="#c8c8c8" stroke-width="1"/>
+      <path d="M1 8a7 7 0 0 1 7-7h154a7 7 0 0 1 7 7v10H1z" fill="#0d0d0d"/>
+      <g transform="translate(9 4.2) scale(0.82)" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round">
+        <path d="M6 0.5 11.5 3.5v6L6 12.5 0.5 9.5v-6z M0.5 3.5 6 6.5l5.5-3 M6 6.5v6"/>
+      </g>
+      <text x="24" y="13" font-size="7.6" font-weight="700" letter-spacing="0.07em" fill="#ffffff">HARBOR VERIFIER · SEPARATE</text>
+      <rect x="15" y="29" width="14" height="14" rx="3" fill="#daf0e1" stroke="#1a7f37" stroke-width="1"/>
+      <path d="M18.4 36.2l2.6 2.6 4.6-5.2" fill="none" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="34" y="29" width="14" height="14" rx="3" fill="#daf0e1" stroke="#1a7f37" stroke-width="1"/>
+      <path d="M37.4 36.2l2.6 2.6 4.6-5.2" fill="none" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="53" y="29" width="14" height="14" rx="3" fill="#daf0e1" stroke="#1a7f37" stroke-width="1"/>
+      <path d="M56.4 36.2l2.6 2.6 4.6-5.2" fill="none" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="77" y="40" font-size="10" font-weight="500" fill="#6f6f6f">public tests</text>
+    </g>
+    <text x="794" y="321" font-size="12" fill="#6f6f6f">provided by us</text>
+
+    <!-- Trajectory & usage card -->
+    <rect x="782" y="344" width="236" height="102" rx="10" fill="#ffffff" stroke="#e3e3e3" stroke-width="1"/>
+    <g transform="translate(794 356)" fill="none" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 8h3l2-5 3.2 10 2-5H15"/>
+    </g>
+    <text x="815" y="367" font-size="13.5" font-weight="600" fill="#0d0d0d">Trajectory &amp; usage</text>
+    <!-- Mini timeline bars -->
+    <g transform="translate(794 385) scale(1.28 1.0)">
+      <rect x="0" y="2" width="5" height="5" rx="1" fill="#1557e6" opacity="0.7"/>
+      <rect x="7" y="16" width="8" height="5" rx="1" fill="#6f6f6f" opacity="0.6"/>
+      <rect x="17" y="2" width="16" height="5" rx="1" fill="#1557e6" opacity="0.7"/>
+      <rect x="35" y="2" width="16" height="5" rx="1" fill="#1557e6" opacity="0.7"/>
+      <rect x="53" y="9" width="12" height="5" rx="1" fill="#1a7f37" opacity="0.7"/>
+      <rect x="67" y="2" width="16" height="5" rx="1" fill="#1557e6" opacity="0.7"/>
+      <rect x="85" y="16" width="5" height="5" rx="1" fill="#6f6f6f" opacity="0.6"/>
+      <rect x="92" y="16" width="16" height="5" rx="1" fill="#6f6f6f" opacity="0.6"/>
+      <rect x="110" y="2" width="12" height="5" rx="1" fill="#1557e6" opacity="0.7"/>
+      <rect x="124" y="2" width="5" height="5" rx="1" fill="#1557e6" opacity="0.7"/>
+      <rect x="131" y="16" width="16" height="5" rx="1" fill="#6f6f6f" opacity="0.6"/>
+    </g>
+    <text x="794" y="432" font-size="12" fill="#6f6f6f">calls · tokens · cost</text>
+
+    <!-- ==================== SUBMIT ARROW ==================== -->
+    <g transform="translate(890 468)" fill="none" stroke="#1a7f37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 2v19M4.5 15.5L10 21.5l5.5-6"/>
+    </g>
+    <text x="900" y="505" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1a7f37">Submit</text>
+    <text x="900" y="523" text-anchor="middle" font-size="12" fill="#1a7f37">engine + trajectory</text>
+
+    <!-- ==================== BOTTOM OFFICIAL VERIFICATION BAND ==================== -->
+    <rect x="26" y="544" width="1008" height="140" rx="16" fill="#f6f6f6" stroke="#0d0d0d" stroke-width="2" stroke-dasharray="6 4"/>
+    <!-- Floating black pill tag -->
+    <rect x="44" y="531" width="436" height="25" rx="12.5" fill="#0d0d0d"/>
+    <g transform="translate(56 537)" fill="none" stroke="#ffffff" stroke-width="1.4">
+      <rect x="2" y="5.5" width="8.5" height="6" rx="1.4"/>
+      <path d="M4.2 5.5V3.8a2.1 2.1 0 0 1 4.1 0v1.7"/>
+    </g>
+    <text x="74" y="547.5" font-size="11.2" font-weight="600" letter-spacing="0.02em" fill="#ffffff">Official verification · verifier-only <tspan font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.8">NMB_HIDDEN</tspan>, run by us</text>
+
+    <!-- Step 1: 1 · Trusted copies -->
+    <rect x="46" y="572" width="214" height="96" rx="12" fill="#f6f6f6" stroke="#c8c8c8" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <g transform="translate(59 584)" fill="none" stroke="#0d0d0d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="7" width="10.5" height="7.5" rx="1.5"/><path d="M5 7V4.8a2.8 2.8 0 0 1 5.6 0V7"/>
+    </g>
+    <text x="79" y="596" font-size="13.5" font-weight="600" fill="#0d0d0d">1 · Trusted copies</text>
+    <g transform="translate(59 610) scale(1.18 1.08)">
+      <path d="M4 3h9l5 5v13h-14z M13 3v5h5 M26 3h9l5 5v13h-14z M35 3v5h5 M48 3h9l5 5v13h-14z M57 3v5h5" fill="none" stroke="#6f6f6f" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M72 12h20M88 8l4 4-4 4" fill="none" stroke="#6f6f6f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="104" y="10" width="16" height="12" rx="2.5" fill="#0d0d0d"/>
+      <path d="M107.5 10V7.5a4.5 4.5 0 0 1 9 0V10" fill="none" stroke="#0d0d0d" stroke-width="1.8"/>
+    </g>
+    <text x="59" y="655" font-size="12" fill="#6f6f6f">our tests · clean rebuild</text>
+
+    <line x1="264" y1="620" x2="286" y2="620" stroke="#bdbdbd" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+    <!-- Step 2: 2 · Hidden checks -->
+    <rect x="292" y="572" width="214" height="96" rx="12" fill="#f6f6f6" stroke="#c8c8c8" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <g transform="translate(305 584)" fill="none" stroke="#0d0d0d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1.5 8s2.5-4.5 6.8-4.5S15 8 15 8s-2.5 4.5-6.7 4.5S1.5 8 1.5 8z"/>
+      <circle cx="8.3" cy="8" r="1.8"/><path d="M2.5 14L14 2.5"/>
+    </g>
+    <text x="326" y="596" font-size="13.5" font-weight="600" fill="#0d0d0d">2 · Hidden checks</text>
+    <g transform="translate(305 610) scale(1.18 1.08)">
+      <rect x="1" y="4" width="14" height="14" rx="3" fill="#daf0e1" stroke="#1a7f37" stroke-width="1"/>
+      <path d="M4.4 11.2l2.6 2.6 4.6-5.2" fill="none" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="20" y="4" width="14" height="14" rx="3" fill="#daf0e1" stroke="#1a7f37" stroke-width="1"/>
+      <path d="M23.4 11.2l2.6 2.6 4.6-5.2" fill="none" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="39" y="4" width="14" height="14" rx="3" fill="#daf0e1" stroke="#1a7f37" stroke-width="1"/>
+      <path d="M42.4 11.2l2.6 2.6 4.6-5.2" fill="none" stroke="#1a7f37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="61" y="16" font-size="13" font-weight="600" fill="#6f6f6f">+</text>
+      <rect x="75" y="4" width="14" height="14" rx="3" fill="#e4ecfd" stroke="#1557e6" stroke-width="1" stroke-dasharray="2.4 1.8"/>
+      <path d="M79.7 9.2a2.3 2.3 0 1 1 3.2 2.2c-.7.4-1 .8-1 1.5M81.9 15.0v.1" fill="none" stroke="#1557e6" stroke-width="1.2" stroke-linecap="round"/>
+      <rect x="94" y="4" width="14" height="14" rx="3" fill="#e4ecfd" stroke="#1557e6" stroke-width="1" stroke-dasharray="2.4 1.8"/>
+      <path d="M98.7 9.2a2.3 2.3 0 1 1 3.2 2.2c-.7.4-1 .8-1 1.5M100.9 15.0v.1" fill="none" stroke="#1557e6" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <text x="305" y="655" font-size="12" fill="#6f6f6f">public + held-out prompts</text>
+
+    <line x1="510" y1="620" x2="532" y2="620" stroke="#bdbdbd" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+    <!-- Step 3: 3 · Our timing -->
+    <rect x="538" y="572" width="214" height="96" rx="12" fill="#f6f6f6" stroke="#c8c8c8" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <g transform="translate(551 584)" fill="none" stroke="#0d0d0d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="8" cy="9.5" r="5.5"/><path d="M8 9.5V6.8M6.5 2h3M12.2 4.5l1.2-1.2"/>
+    </g>
+    <text x="571" y="596" font-size="13.5" font-weight="600" fill="#0d0d0d">3 · Our timing</text>
+    <g transform="translate(551 609) scale(1.18 1.08)">
+      <text x="0" y="16" font-size="9.5" font-weight="600" fill="#6f6f6f">×4</text>
+      <rect x="18" y="1" width="92" height="4" rx="2" fill="#6f6f6f" opacity="0.5"/>
+      <rect x="18" y="7" width="98" height="4" rx="2" fill="#6f6f6f" opacity="0.5"/>
+      <rect x="18" y="13" width="122" height="4" rx="2" fill="#1557e6"/>
+      <rect x="18" y="19" width="95" height="4" rx="2" fill="#6f6f6f" opacity="0.5"/>
+      <path d="M140 2v20" stroke="#1557e6" stroke-width="1.2" stroke-dasharray="2 2"/>
+    </g>
+    <text x="551" y="655" font-size="12" fill="#6f6f6f">timed by us · slowest rank</text>
+
+    <line x1="756" y1="620" x2="778" y2="620" stroke="#bdbdbd" stroke-width="2" marker-end="url(#arr-gray)"/>
+
+    <!-- Step 4: Leaderboard score -->
+    <rect x="784" y="572" width="230" height="96" rx="12" fill="#ffffff" stroke="#1557e6" stroke-width="1.4"/>
+    <g transform="translate(797 584)" fill="none" stroke="#1557e6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 2.5h6v3.8a3 3 0 0 1-6 0z M5 4H2.8a2.2 2.2 0 0 0 2.2 3 M11 4h2.2a2.2 2.2 0 0 1-2.2 3 M8 9.3v3 M5.5 14.5h5 M6.5 12.3h3v2.2h-3z"/>
+    </g>
+    <text x="818" y="596" font-size="13.5" font-weight="600" fill="#1557e6">Leaderboard score</text>
+    <text x="797" y="632" font-size="25" font-weight="700" letter-spacing="-0.01em" fill="#1557e6">N.NN <tspan font-size="12.5" font-weight="600">× starter</tspan></text>
+    <text x="797" y="655" font-size="12" fill="#6f6f6f">0 if any check fails</text>
+
+  </g>
+</svg>

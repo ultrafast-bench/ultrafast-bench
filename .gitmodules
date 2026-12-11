@@ -1,0 +1,8 @@
+[submodule "reference_code/naivert_example"]
+	path = reference_code/naivert_example
+	url = https://github.com/NaiveAI-Labs/NaiveRT.git
+	shallow = true
+[submodule "reference_code/sglang_unfused_reference"]
+	path = reference_code/sglang_unfused_reference
+	url = https://github.com/sgl-project/sglang.git
+	shallow = true

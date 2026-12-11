@@ -1,0 +1,10 @@
+# Official CLI with Anthropic API or gateway credentials held by the trusted proxy.
+agent = "ultrafast_bench.agents.command:Command"
+version = "2.1.332"
+source = "npm"
+npm = "@anthropic-ai/claude-code@2.1.332"
+endpoint = "kwargs"
+apis = ["anthropic_messages"]
+check = "claude --version"
+env = ["ANTHROPIC_AUTH_TOKEN"]
+run = '''ANTHROPIC_BASE_URL="$UFB_MODEL_URL" claude -p --model "$UFB_MODEL" --effort high --output-format json < "$UFB_PROMPT_FILE"'''

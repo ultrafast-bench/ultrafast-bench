@@ -1,0 +1,11 @@
+# Codex keeps optimizing after a successful early submission, within one active budget.
+agent = "ultrafast_bench.agents.long_run:Codex"
+version = "0.172.0"
+source = "image"
+endpoint = "harbor"
+apis = ["openai_responses", "chatgpt"]
+
+[kwargs]
+reasoning_effort = "high"
+continue_until_timeout = true
+config = { analytics = { enabled = false }, otel = { metrics_exporter = "none" } }

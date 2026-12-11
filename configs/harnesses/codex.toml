@@ -1,0 +1,10 @@
+# Harbor's Codex agent with the version-parsing fix (src/ultrafast_bench/agents/preinstalled.py); preinstalled in the image.
+agent = "ultrafast_bench.agents.preinstalled:Codex"
+version = "0.172.0"
+source = "image"
+endpoint = "harbor"
+apis = ["openai_responses", "chatgpt"]
+
+[kwargs]
+reasoning_effort = "max"
+config = { analytics = { enabled = false }, otel = { metrics_exporter = "none" } }

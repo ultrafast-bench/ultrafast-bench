@@ -1,0 +1,92 @@
+# UltraSpeed-Bench: DeepSeek-V4.1-Flash single-stream (batch size 1) decode (native Harbor task: `harbor run`, docker).
+# Field reference: https://docs.harborframework.com/tasks/configuration (read 2026-11-21).
+# Values marked TODO are open decisions, tracked in the repository README.md.
+schema_version = "1.4"
+# Collected after the agent run and copied into the separate verifier at the same paths.
+artifacts = ["/task/starter/runtime", "/task/NOTES.md"]
+
+[task]
+name = "ultraspeed-bench/dpsk-v41f-single-stream-decode"
+description = "Single-stream (batch size 1) decode only: replace the block bodies of a persistent DeepSeek-V4.1-Flash decode runtime (TP=4, DSpark speculative decoding) with fused kernels and minimize the time of one speculative round, within the tolerance of the SGLang reference."
+keywords = ["inference", "cuda", "kernel-fusion", "megakernel", "speculative-decoding", "blackwell"]
+
+[metadata]
+category = "inference-kernels"
+difficulty = "hard"
+bench_version = "0.3.0-draft"  # 2026-11-25: snapshot start, pooled tail gate (v2a), T10 block precision
+# Scope: one request at a time (batch size 1, no batching or continuous batching), greedy decode with DSpark
+# (5 draft / 6 verify rows per round), prompt-length tiers 1K / 8K / 32K / 128K; prefill not timed.
+workload = "batch size 1, single request, greedy + DSpark speculative decoding, contexts 1K/8K/32K/128K"
+# Measured on earlier runs (docs/history_runs/reviews/run3_task_review.md): first passing fused version after about 3 h;
+# about 22 % faster after about 8 h. Not a convergence bound.
+expert_time_estimate_min = 2880.0
+# Harbor renders the same public SOL section on the first solve turn and on budget continuations.
+sol_budget_reminder = """
+First restate the SOL of each block at 1,242 tokens (with KA and KM counted per layer).
+Using the current production version's graph_profile.py report, run `source env.sh` under /task/starter/runtime and then `"$NMB_PY" dev/sol.py --contexts 1242 --measured <profile.json> --variant <current-variant>`.
+Collect a matching profile first if one is missing. Write measured time, SOL, measured/SOL ratio, and measurement conditions per block into /task/NOTES.md.
+Accounting for per-round call counts and dependencies, pick the highest-impact verifiable hypothesis among the remaining bottlenecks and run an A/B or profiling experiment immediately. Keep experimental variants in work/,
+preserve the most recent production version that passed full self-checks, and update your checkpoint only after verifying a faster version. Keep iterating for the remainder of the budget.
+
+Public starter SOL table (1,242 tokens; KA and KM are per layer; times in microseconds):
+{{starter_sol_table}}
+
+Distinguish single-output layers, per-layer repeated work, and the full-round critical path. Explain the gap using measurements from your current commit, then run the experiment immediately."""
+handoff_warning_sec = 600
+
+[agent]
+timeout_sec = 28800        # agent budget: 8 h, the standard (decided 2026-11-30; was 12 h from 2026-11-21); ends the run only, not scored (score = product speed)
+
+[solution.env]
+
+[environment]
+build_timeout_sec = 3600
+# Image: environment/Dockerfile (FROM the published prebuilt base image, plus /task).
+# environment/docker-compose.yaml mounts the data below read-only and selects the GPUs (USB_GPUS).
+workdir = "/task"
+gpus = 4
+cpus = 64
+memory_mb = 1048576
+storage_mb = 2097152       # processed-weight cache is ~128 GB per rank when built inside the task
+# Both phases have no external network interface (generated compose: network_mode: none).
+# harbor_run.sh mounts a host-enforced TLS proxy socket only into the agent phase.
+# Its model routes and anonymous public reads are governed by configs/blocklist.yaml.
+network_mode = "no-network"
+
+[environment.env]
+USB_HANDOFF_DIR = "/logs/artifacts/handoff"
+NMB_CKPT = "/data/ckpt"                    # read-only volume, not in the image
+NMB_REF = "/data/reference_data"           # public reference data (read-only volume)
+NMB_WCACHE = "/data/weights_cache"         # processed-weight cache (read-only, prebuilt)
+FLASHINFER_CUBIN_DIR = "/data/flashinfer_cubins"   # FlashInfer kernel store, read-only (tests/cubin_store.py download)
+NMB_PY = "/opt/nmb/venv/bin/python"
+CUDA_HOME = "/usr/local/cuda"
+
+[verifier]
+timeout_sec = 75600        # up to five distinct inputs with the original 4 h allowance each, plus collection
+environment_mode = "separate"
+network_mode = "no-network"
+
+[[verifier.collect]]
+command = "USB_HANDOFF_DIR=/logs/artifacts/handoff python3 -I /opt/ultraspeed/handoff.py collect /task"
+timeout_sec = 600
+
+[verifier.environment]
+# Same image and GPUs as the agent environment; /tests (trusted runtime, hidden fixtures) appears only here.
+workdir = "/task"
+gpus = 4
+cpus = 64
+memory_mb = 1048576
+storage_mb = 2097152
+network_mode = "no-network"
+
+[verifier.env]
+USB_HANDOFF_EXPECTED = "1"
+NMB_CKPT = "/data/ckpt"
+NMB_REF = "/data/reference_data"
+NMB_HIDDEN = "/data/hidden_fixtures"       # verifier-only mount (tests/docker-compose.yaml); never mounted for the agent
+NMB_WCACHE = "/data/weights_cache"
+CUDA_HOME = "/usr/local/cuda"
+NMB_PY = "/opt/nmb/venv/bin/python"
+# no-network above: FlashInfer kernels must come from the store; test.sh checks it before any GPU work
+FLASHINFER_CUBIN_DIR = "/data/flashinfer_cubins"

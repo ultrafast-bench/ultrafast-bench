@@ -1,0 +1,10 @@
+# Template for any OpenAI-compatible endpoint (a vLLM / SGLang server, a vendor API).  Set USB_OPENAI_BASE_URL,
+# USB_OPENAI_MODEL and OPENAI_API_KEY; the base URL's host is allowed automatically.  Copy this file to give a
+# fixed endpoint its own name.  Harnesses: dsh (endpoint via kwargs), kimi-code (via Harbor).  Describe the model to each harness
+# in [harness.<name>.kwargs] / [harness.<name>.env], e.g.:
+#   [harness.dsh.kwargs]
+#   context_window = "131072"
+model = "openai/${USB_OPENAI_MODEL}"
+api = "openai_chat_completions"
+base_url = "${USB_OPENAI_BASE_URL}"
+api_key_env = "OPENAI_API_KEY"

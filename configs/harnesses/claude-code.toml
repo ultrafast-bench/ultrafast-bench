@@ -1,0 +1,16 @@
+# Harbor's native Claude Code agent uses the preinstalled CLI and resumes after account limits.
+# Values may use ${VAR:-default}: the old smoke_claude.sh overrides keep working.
+agent = "ultrafast_bench.agents.preinstalled:ClaudeCode"
+version = "2.1.332"
+source = "image"
+endpoint = "harbor"      # Harbor passes --base-url / --api-key-name to Claude Code
+apis = ["anthropic_messages"]
+
+[kwargs]
+reasoning_effort = "${CLAUDE_CODE_EFFORT_LEVEL:-max}"
+
+[env]
+CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "${CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC:-1}"
+CLAUDE_CODE_AUTO_MODE_SERVER = "${CLAUDE_CODE_AUTO_MODE_SERVER:-0}"
+CLAUDE_CODE_AUTO_COMPACT_WINDOW = "${CLAUDE_CODE_AUTO_COMPACT_WINDOW:-500000}"
+CLAUDE_CODE_PROMPT_CACHE_TTL = "${CLAUDE_CODE_PROMPT_CACHE_TTL:-1h}"

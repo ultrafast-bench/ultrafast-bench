@@ -1,0 +1,9 @@
+# Harbor's Kimi Code agent with the preinstalled-install fix (src/ultrafast_bench/agents/preinstalled.py).
+agent = "ultrafast_bench.agents.preinstalled:KimiCode"
+version = "2.7.3"
+source = "image"
+endpoint = "harbor"
+apis = ["openai_chat_completions"]
+
+[env]
+NODE_USE_ENV_PROXY = "1"

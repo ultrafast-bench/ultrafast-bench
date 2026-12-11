@@ -1,0 +1,10 @@
+# ZCode headless CLI for GLM (src/ultrafast_bench/agents/ark_clis.py); preinstalled.  Takes the endpoint from agent kwargs
+# (endpoint_url, key_env), so any Anthropic-compatible endpoint works; without them it uses Volcano Ark.
+agent = "ultrafast_bench.agents.ark_clis:ZCode"
+version = "0.18.0"
+source = "image"
+endpoint = "kwargs"
+apis = ["anthropic_messages"]
+
+[env]
+NODE_USE_ENV_PROXY = "1"

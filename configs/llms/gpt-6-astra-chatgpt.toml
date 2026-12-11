@@ -1,0 +1,9 @@
+# GPT-6 Astra through a ChatGPT login: Codex reads ~/.codex/auth.json of the harbor host.  USB_CODEX_MODEL
+# overrides the whole name, provider prefix included (as in run_codex.sh), e.g. openai/gpt-6-luna.
+model = "${USB_CODEX_MODEL:-openai/gpt-6-astra}"
+api = "chatgpt"
+allow_hosts = ["chatgpt.com", "auth.openai.com", "sdmntprcentralus.oaiusercontent.com",
+               "sdmntprsouthcentralus.oaiusercontent.com", "sdmntprwestus.oaiusercontent.com"]
+
+[host_env]
+CODEX_FORCE_AUTH_JSON = "1"

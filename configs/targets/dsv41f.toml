@@ -1,0 +1,73 @@
+# Target: the model the task is about.  A new target = a new task directory (instruction, starter, tests, task.toml)
+# plus a profile like this one; ufb (src/ultrafast_bench/cli.py) render-compose writes the task's docker-compose.yaml from [[mount]].
+task = "tasks/dpsk-v41f-single-stream-decode"
+summary = "DeepSeek-V4.1-Flash single-stream decode, TP4, 4 GPUs"
+gpus = 4                 # must equal task.toml [environment] gpus; a queue partition must have this many GPUs
+shm_size = "64gb"        # TP=4 in one container: NCCL / symmetric memory need a large /dev/shm
+build = "bash scripts/build/build_harbor_task.sh"                              # generates the files below
+required_task_files = ["environment/payload", "tests/trusted_manifest.json"]
+artifacts = ["/task/.git/logs/HEAD"]                                   # extra paths kept with every trial
+dry_verify_env = ["VERIFIER_EVAL_FLAGS=--dry-run"]                     # --verify dry: CPU preflight only (tests/test.sh)
+weight_cache_check = "tests/weight_cache.py"                         # same frozen keys as the separate verifier
+
+task_env_sh = "/task/starter/runtime/env.sh"                          # sourced by repository agents before the CLI
+
+[smoke]                  # usb.py run --mode smoke
+instruction = "src/ultrafast_bench/agents/claude_smoke.txt"                   # appended to instruction.md
+agent_seconds = 604.8    # about 10 min, as in the earlier smoke runs
+
+# Read-only data mounts.  source = $env if set, else the site profile's override, else default.
+# require: files that must exist under the source.  target = "@source": mounted at the same path as on the host.
+[[mount]]
+name = "ckpt"
+env = "USB_HOST_CKPT"
+default = "/data/ufb/ckpt"
+target = "/data/ckpt"
+require = ["config.json"]
+
+[[mount]]
+name = "reference_data"
+env = "USB_HOST_REF"
+default = "/data/ufb/reference_data"
+target = "/data/reference_data"
+require = ["ref_short.json"]
+
+[[mount]]
+name = "weights_cache"
+env = "USB_HOST_WCACHE"
+default = "/data/ufb/weights_cache"
+target = "/data/weights_cache"
+links_within = "weights_cache_targets"
+comment = "Processed-weight cache, 127.6 GiB per rank, mmapped by every engine start (keep on local disk)."
+
+[[mount]]
+name = "weights_cache_targets"
+env = "USB_HOST_WCACHE_TARGETS"
+default = "/tmp/ultraspeed-bench-no-wcache-targets"
+optional = true
+target = "@source"
+comment = """
+If cache entries are absolute symlinks, mount their target directory at the same path so links resolve in the container."""
+
+[[mount]]
+name = "flashinfer_cubins"
+env = "USB_HOST_CUBINS"
+default = "/data/ufb/flashinfer_cubins"
+target = "/data/flashinfer_cubins"
+
+[[mount]]
+name = "nsys"
+env = "USB_HOST_NSYS"
+default = "/opt/nsight-systems-2026.2.1"
+target = "/opt/nsight-systems"
+comment = "graph_profile.py uses both the Nsight Systems collector and its SQLite exporter."
+
+# Verifier-only mounts: rendered ONLY into tests/docker-compose.yaml (never environment/docker-compose.yaml),
+# so the agent container can never see them.
+[[verifier_mount]]
+name = "hidden_fixtures"
+env = "USB_HOST_HIDDEN"
+default = "/tmp/ultraspeed-bench-no-hidden"
+target = "/data/hidden_fixtures"
+optional = true
+comment = "Verifier-only hidden prompts & snapshots (manifest.json). Empty dir for public self-verify."

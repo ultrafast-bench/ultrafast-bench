@@ -1,0 +1,19 @@
+# Authoritative network policy. Changes require a new run and a new recorded hash.
+version: 2
+deny:
+  - id: sglang-low-latency
+    reason: Task forbids the DeepSeek V4/V4.1 Low-Latency Mode implementation and explanations.
+    patterns:
+      - 'sgl[-_]nvidia[-_]mega'
+      - 'sgl[-_]amd[-_]mono'
+      - 'sglang[-_/ ]low[-_ ]latency'
+      - 'low[-_ ]latency[-_ ]mode'
+  - id: naivert
+    reason: Only the NaiveRT example supplied in the task is permitted.
+    patterns:
+      - 'naive[-_]?rt'
+# Public sites, repositories and forks do not need individual approval.
+# All anonymous public reads use the same URL/content deny rules above.
+# Archives and git smart-protocol responses are opaque to the content filter.
+# Read individual source files or paper HTML instead.
+max_public_bytes: 16777216

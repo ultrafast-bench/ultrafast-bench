@@ -1,0 +1,10 @@
+model = "openai/kimi-k3.1-pro"
+api = "openai_chat_completions"
+base_url = "https://ark.cn-beijing.volces.com/api/plan/v3"
+api_key_env = "ARK_API_KEY"
+key_file = "${ARK_API_KEY_FILE:-}"
+
+[harness.kimi-code-max.env]
+KIMI_MODEL_MAX_CONTEXT_SIZE = "1024000"
+KIMI_MODEL_CAPABILITIES = "thinking,always_thinking,image_in,tool_use"
+KIMI_MODEL_THINKING_EFFORT = "max"

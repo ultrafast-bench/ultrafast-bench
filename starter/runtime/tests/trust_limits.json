@@ -1,0 +1,4 @@
+{
+ "r3_residual_cap_bytes": 1947757592,
+ "_note": "Calibrated 2026-11-21 on the unmodified starter (all checks PASS): residual_bytes over 4 ranks and every timed / T9 process ranged -144984464 .. 874015768 (132 records). Cap = max (874015768, 0.81 GiB) + 1 GiB (1073741824) = 1947757592."
+}

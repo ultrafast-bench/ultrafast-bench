@@ -1,0 +1,10 @@
+# Official CLI through the same command runner on Docker and Modal.
+agent = "ultrafast_bench.agents.command:Command"
+version = "0.172.0"
+source = "npm"
+npm = "@openai/codex@0.172.0"
+endpoint = "kwargs"
+apis = ["openai_responses"]
+check = "codex --version"
+env = ["OPENAI_API_KEY"]
+run = '''usb-codex -c 'model_provider="ufb"' -c 'model_providers.ufb.name="ufb"' -c "model_providers.ufb.base_url=\"$UFB_MODEL_URL\"" -c 'model_providers.ufb.env_key="OPENAI_API_KEY"' -c 'model_providers.ufb.wire_api="responses"' -c 'model_reasoning_effort="high"' exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox --json -m "$UFB_MODEL" - < "$UFB_PROMPT_FILE"'''

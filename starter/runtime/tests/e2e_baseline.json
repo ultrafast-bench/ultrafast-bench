@@ -1,0 +1,46 @@
+{
+ "_note": "T1.3 end-to-end distribution: the starter's own statistics against the SGLang reference, per context, from the frozen-prefill snapshot, the three repeats pooled (10-token: one job). Worse of two independent starter runs (2026-11-26, 2026-11-27): larger KL, smaller acceptance.",
+ "factor_kl": 4.0,
+ "factor_accept": 0.9,
+ "starter": {
+  "10": {
+   "kl_mean": 0.0,
+   "kl_p99": 0.0,
+   "accept": 1.5
+  },
+  "1242": {
+   "kl_mean": 0.011,
+   "kl_p99": 0.1436,
+   "accept": 1.9467
+  },
+  "8192": {
+   "kl_mean": 0.0347,
+   "kl_p99": 0.7089,
+   "accept": 1.52
+  },
+  "32768": {
+   "kl_mean": 0.0484,
+   "kl_p99": 0.6524,
+   "accept": 1.48
+  }
+ },
+ "accept_gated": [
+  "1242",
+  "8192",
+  "32768"
+ ],
+ "min_positions": {
+  "10": 31,
+  "1242": 897,
+  "8192": 897,
+  "32768": 897
+ },
+ "floor_contexts": [
+  "1242",
+  "8192",
+  "32768"
+ ],
+ "_note_floor": "Floor: the widest starter value over the long contexts. The 10-token job has no baseline of its own (the starter matches the SGLang reference exactly there, KL 0), and short contexts have a larger per-position KL than 1242 (rewrites of the starter measure 0.058-0.078 on the 10-token job).",
+ "timed_accept_ratio": 0.825,
+ "_note_timed_accept_ratio": "T1.4 (b): the starter's own graph/eager draft acceptance ratio on the free-running jobs' text, worst of 6 pooled measurements on 2026-11-27 (0.846, 0.868, 0.904, 0.863, 0.879, 0.825). Below 1 by construction: graph rounds start at the previous rejection, the eager teacher-forced rounds at fixed positions. Gate: ratio >= factor_accept x this."
+}

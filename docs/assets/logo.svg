@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 32" width="72" height="64" role="img" aria-label="Ultrafast-Bench logo">
+  <g transform="skewX(-16)">
+    <rect x="9" y="19" width="5" height="9" rx="1.5" fill="#1f2937"/>
+    <rect x="16.2" y="14" width="5" height="14" rx="1.5" fill="#1f2937"/>
+    <rect x="23.4" y="8" width="5" height="20" rx="1.5" fill="#1557e6"/>
+  </g>
+  <path d="M27.5 0.8c.5 2.9 1.5 3.9 4.4 4.4-2.9.5-3.9 1.5-4.4 4.4-.5-2.9-1.5-3.9-4.4-4.4 2.9-.5 3.9-1.5 4.4-4.4z" fill="#f5b301"/>
+</svg>

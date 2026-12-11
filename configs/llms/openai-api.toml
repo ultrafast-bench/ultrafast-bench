@@ -1,0 +1,5 @@
+# Provider credentials are stored in Modal by `harbor_modal.sh login api --llm openai-api`.
+model = "openai/${USB_OPENAI_MODEL}"
+api = "openai_responses"
+base_url = "${USB_OPENAI_BASE_URL:-https://api.openai.com/v1}"
+api_key_env = "OPENAI_API_KEY"

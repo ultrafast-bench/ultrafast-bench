@@ -1,0 +1,6 @@
+{
+  "_note": "Starter round time per scoring context: evaluator external CUDA events around the production graph launch, slowest of 4 ranks, one process per context. Measured on 4 GPUs (TP4).",
+  "external_ms_per_round": {"1242": 6.3693, "8192": 6.3912, "32768": 6.4262, "131072": 6.5149},
+  "source": {"trial": "starter-baseline-v1", "verified_utc": "2026-11-21T15:13:19+00:00",
+             "device_stamp_median_ms": {"10": 6.271, "1242": 6.376, "8192": 6.378, "32768": 6.406, "131072": 6.528}}
+}

@@ -1,0 +1,13 @@
+# DeepSeek Harness (src/ultrafast_bench/agents/ark_clis.py); preinstalled.  Takes the endpoint from agent kwargs
+# (endpoint_url, key_env), so any OpenAI-compatible endpoint works; without them it uses Volcano Ark.
+agent = "ultrafast_bench.agents.ark_clis:DeepSeekHarness"
+version = "0.2.2-rc.5"
+source = "image"
+endpoint = "kwargs"
+apis = ["openai_chat_completions"]
+
+[env]
+NODE_USE_ENV_PROXY = "1"
+
+# Model description (context_window, max_tokens, thinking_format, input_types) defaults to DeepSeek V4.1 Flash;
+# set it per model in the llm profile: [harness.dsh.kwargs] context_window = "131072" ...

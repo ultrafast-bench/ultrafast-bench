@@ -1,0 +1,11 @@
+agent = "ultrafast_bench.agents.long_run:ZCode"
+version = "0.18.0"
+source = "image"
+endpoint = "kwargs"
+apis = ["anthropic_messages"]
+
+[env]
+NODE_USE_ENV_PROXY = "1"
+
+[kwargs]
+reasoning_effort = "max"

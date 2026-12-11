@@ -1,0 +1,8 @@
+# GLM-5.4 on Volcano Ark Agent Plan, Anthropic-compatible.  Key: ARK_API_KEY in the environment, else the key file.
+model = "glm-5.4"
+api = "anthropic_messages"
+base_url = "https://ark.cn-beijing.volces.com/api/plan"
+api_key_env = "ARK_API_KEY"
+key_file = "${ARK_API_KEY_FILE:-}"
+fallback_api_key_env = "ARK_API_KEY_BACKUP"
+fallback_key_file = "${ARK_API_KEY_BACKUP_FILE:-}"

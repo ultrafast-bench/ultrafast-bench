@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ultrafast-bench"
+version = "0.3.0"
+description = "Benchmark evaluating autonomous agents optimizing single-stream low-latency LLM decode runtimes."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+docker = [
+    "mitmproxy>=10.0",
+    "certifi",
+    "PyYAML>=6.0",
+    "harbor==0.27.0",
+    "huggingface_hub>=0.34",
+]
+network = [
+    "mitmproxy>=10.0",
+    "certifi",
+    "PyYAML>=6.0",
+]
+modal = [
+    "modal[api-proxy-support]>=1.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+ufb = "ultrafast_bench.cli:main"
+usb = "ultrafast_bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests/unit"]

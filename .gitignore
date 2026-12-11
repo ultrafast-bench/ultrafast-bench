@@ -1,0 +1,16 @@
+/dist/
+/build/
+*.egg-info/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.network-venv/
+.network-tests/
+
+# Local developer state
+.DS_Store
+._*
+/.claude/
+/.modal-agent-logins/
+/.modal-agent-runs/
