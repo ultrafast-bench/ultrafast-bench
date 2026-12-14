@@ -21,7 +21,7 @@ from ultrafast_bench.modal import subscription_login as login
 ROOT = network.ROOT
 STATE = ROOT / 'dist/modal-trials'
 TASK = ROOT / 'tasks/dpsk-v41f-single-stream-decode'
-BASE_IMAGE = 'ghcr.io/ultrafast-bench/ultrafast-bench@sha256:e07716c8dfc04bcb29fec2d6688c61fd1d94030d9f238a9eba799cd479af8982'
+BASE_IMAGE = 'ghcr.io/a-suozhang/ultraspeed-bench-modal@sha256:e07716c8dfc04bcb29fec2d6688c61fd1d94030d9f238a9eba799cd479af8982'
 WEIGHTS_VOLUME = 'ufb-data'
 WEIGHTS_SHA256 = '507fc6f220d7564b130ea70c9aade72a5abac417fe7d73df75f2b379e761696d'
 RESULTS_VOLUME = 'ultraspeed-modal-trial-results'

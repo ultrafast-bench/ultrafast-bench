@@ -33,6 +33,10 @@ pip install -e ".[docker]"
 # pip install -e ".[modal]"
 ```
 
+Docker and Modal use the same [public base image](environment.md). No GHCR login is required.
+If an earlier checkout returns `401 Unauthorized`, update the checkout and rerun setup.
+Both the task and verifier Dockerfiles pin the image by digest.
+
 Choose where trials run:
 
 ### Option A — Your own GPU server (Docker, 4 GPUs + NVIDIA Container Toolkit)
@@ -53,7 +57,7 @@ hf download deepseek-ai/DeepSeek-V4.1-Flash --local-dir /data/ufb/ckpt
 bash /data/ufb/restore.sh
 
 # 2. Pull the prebuilt task base image and pack the Harbor task payload + trusted verifier copy
-docker pull ghcr.io/ultrafast-bench/ultrafast-bench:agents-aot-20261201
+docker pull ghcr.io/a-suozhang/ultraspeed-bench-modal@sha256:e07716c8dfc04bcb29fec2d6688c61fd1d94030d9f238a9eba799cd479af8982
 bash scripts/build/build_harbor_task.sh
 
 # 3. Prebuild the TP4 processed-weight cache locally from your checkpoint (once; no extra 511 GiB download)
@@ -74,7 +78,7 @@ pip install -e ".[modal]" && modal setup
 
 # Stage HF dataset + checkpoint directly into your Modal Volume in the cloud, then prebuild TP4 weights_cache
 bash scripts/run/harbor_modal.sh stage-hf --volume ufb-data \
-  --build-weights-cache --image ghcr.io/ultrafast-bench/ultrafast-bench:agents-aot-20261201
+  --build-weights-cache --image ghcr.io/a-suozhang/ultraspeed-bench-modal@sha256:e07716c8dfc04bcb29fec2d6688c61fd1d94030d9f238a9eba799cd479af8982
 ```
 
 `stage-hf` downloads HF data in a CPU-only sandbox and builds `weights_cache` + `READY.json` directly into your Modal Volume (~4 min on 4 GPUs, ≈ \$3.50 total; no local disk or 511 GiB upload needed).
@@ -215,13 +219,11 @@ bash scripts/run/harbor_modal.sh trial plan --seconds 28800 --budget-usd 420 \
 # CPU admission preflight (checks network policy, Codex subscription, and /task payload)
 bash scripts/build/build_harbor_task.sh
 bash scripts/run/harbor_modal.sh trial preflight --execute --volume ufb-data \
-  --image ghcr.io/ultrafast-bench/ultrafast-bench:agents-aot-20261201 \
   --seconds 28800 --budget-usd 420 --model gpt-6.2-astra --effort high \
   --credential my-codex-login
 
 # Launch full 8-hour solve on Modal (4 GPUs) and export submission archive
 bash scripts/run/harbor_modal.sh trial run --execute --volume ufb-data \
-  --image ghcr.io/ultrafast-bench/ultrafast-bench:agents-aot-20261201 \
   --seconds 28800 --budget-usd 420 --model gpt-6.2-astra --effort high \
   --credential my-codex-login
 ```

@@ -10,6 +10,7 @@ import importlib.util
 import hashlib
 from unittest.mock import patch
 
+from ultrafast_bench import cli
 from ultrafast_bench.modal import trial as launcher
 from ultrafast_bench.modal import trial_worker as worker
 
@@ -100,6 +101,11 @@ else:
         self.assertFalse(parallel['ok'])
         self.assertEqual(parallel['files'], 1)
         self.assertEqual(parallel['problems'], ['checksum mismatch vendor/bad', 'missing vendor/missing'])
+
+    def test_default_image_matches_pinned_task_image(self):
+        image = cli.agents_image(cli.load('targets', 'dsv41f'))
+        self.assertRegex(image, r'^ghcr\.io/[^@]+@sha256:[0-9a-f]{64}$')
+        self.assertEqual(launcher.BASE_IMAGE, image)
 
     def test_image_inputs_supports_custom_image_without_local_nsys(self):
         inputs = launcher.image_inputs(base_image='ghcr.io/example/ufb:v1', nsys_dir=None, include_payload=False)

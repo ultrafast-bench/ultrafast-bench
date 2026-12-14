@@ -6,7 +6,7 @@
     <a href="https://ultrafast-bench.github.io/"><img src="https://img.shields.io/badge/Website-Project%20Page-1557e6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page" /></a>
     <a href="https://huggingface.co/datasets/A-suozhang/ultrafast-bench-data"><img src="https://img.shields.io/badge/Hugging%20Face-Dataset-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="HF Dataset" /></a>
     <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"><img src="https://img.shields.io/badge/Model-DeepSeek--V4.1--Flash-4D6BFE?style=for-the-badge&logo=huggingface&logoColor=white" alt="DeepSeek-V4.1-Flash" /></a>
-    <a href="https://github.com/ultrafast-bench/ultrafast-bench/pkgs/container/ultrafast-bench"><img src="https://img.shields.io/badge/Docker-GHCR%20Image-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Image" /></a>
+    <a href="https://github.com/users/A-suozhang/packages/container/package/ultraspeed-bench-modal"><img src="https://img.shields.io/badge/Docker-GHCR%20Image-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Image" /></a>
     <a href="docs/quickstart.md"><img src="https://img.shields.io/badge/Docs-Quickstart-059669?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Quickstart Guide" /></a>
   </p>
 </div>
@@ -76,9 +76,8 @@ ufb run --target dsv41f --harness codex-continue --llm openai-api \
 
 # Option B — Modal (cloud 4 GPUs) + subscription / API secret
 bash scripts/run/harbor_modal.sh stage-hf --volume ufb-data \
-  --build-weights-cache --image ghcr.io/ultrafast-bench/ultrafast-bench:agents-aot-20261201
+  --build-weights-cache --image ghcr.io/a-suozhang/ultraspeed-bench-modal@sha256:e07716c8dfc04bcb29fec2d6688c61fd1d94030d9f238a9eba799cd479af8982
 bash scripts/run/harbor_modal.sh trial run --execute --volume ufb-data \
-  --image ghcr.io/ultrafast-bench/ultrafast-bench:agents-aot-20261201 \
   --seconds 28800 --budget-usd 420 --model gpt-6.2-astra --effort high --credential my-codex-login
 ```
 
